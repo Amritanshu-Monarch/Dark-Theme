@@ -1,0 +1,255 @@
+/* Base & Typography */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background: #0a0b10;
+    font-family: 'Victor Mono', monospace;
+    color: #eee;
+
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L22 11 L13 14 L10 24 Z' fill='%23ffffff' stroke='%23111111' stroke-width='1.5'/%3E%3C/svg%3E"), auto;
+}
+
+a,
+button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L22 11 L13 14 L10 24 Z' fill='%23727aa5' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E"), pointer;
+}
+
+/* Background Canvas */
+canvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* FIX: Changed from -1 to 0 so it sits above the body background */
+    z-index: 0;
+}
+
+/* Title Bar */
+.title-bar {
+    position: relative;
+    z-index: 10;
+    padding: 2rem 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    color: inherit;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.logo img {
+    height: 65px;
+    width: auto;
+    display: block;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.nav-right a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: opacity 0.3s ease;
+}
+
+.nav-right a:hover {
+    opacity: 0.6;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px);
+    width: 100%;
+    pointer-events: none;
+}
+
+.hero-section h1 {
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -3px;
+    text-align: center;
+    line-height: 1.1;
+    transform: translateY(-10vh);
+}
+
+.mercury-text {
+    background: linear-gradient(110deg, #4a5068 0%, #9ba3c0 25%, #ffffff 45%, #6e779a 55%, #ffffff 75%, #3b4055 100%);
+    background-size: 200% auto;
+    color: #fff;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: flow 4s linear infinite;
+}
+
+@keyframes flow {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: 0% center;
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.scroll-indicator .line {
+    width: 1px;
+    height: 60px;
+    background-color: #eee;
+    opacity: 0.4;
+}
+
+.scroll-indicator span {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+/* About Section */
+.about-section {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: 0 9%;
+    text-align: center;
+}
+
+.about-section p {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.6;
+    color: rgb(238, 238, 238);
+    font-weight: 400;
+    max-width: 900px;
+}
+
+/* Footer Section */
+.site-footer {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    /* border-top: 1px solid rgba(255, 255, 255, 0.1); */
+    padding: 3rem 9%;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: rgba(238, 238, 238, 0.799);
+}
+/* =========================================
+   MOBILE RESPONSIVENESS & MEDIA QUERIES
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* 1. Header Adjustments */
+    .title-bar {
+        padding: 1.5rem 6%;
+    }
+
+    .logo img {
+        height: 45px;
+        /* Scaled down from 65px */
+    }
+
+    .nav-right {
+        gap: 1.5rem;
+    }
+
+    /* 2. Hero Section Adjustments */
+    .hero-section {
+        min-height: calc(100vh - 80px);
+    }
+
+    .hero-section h1 {
+        /* Prevents text from breaking out of the screen horizontally */
+        font-size: clamp(2.5rem, 12vw, 4rem);
+        letter-spacing: -2px;
+        /* Less upward shift on mobile to account for shorter screens */
+        transform: translateY(-5vh);
+    }
+
+    /* 3. Scroll Indicator Adjustments */
+    .scroll-indicator {
+        bottom: 2rem;
+    }
+
+    .scroll-indicator .line {
+        height: 40px;
+        /* Shorter line to save vertical space */
+    }
+
+    /* 4. About Section Adjustments */
+    .about-section {
+        min-height: 40vh;
+        /* Shorter minimum height */
+        padding: 4rem 6%;
+    }
+
+    .about-section p {
+        font-size: clamp(1rem, 5vw, 0.8rem);
+        line-height: 1.5;
+    }
+
+    /* 5. Footer Adjustments */
+    .site-footer {
+        padding: 2.5rem 6%;
+    }
+
+    .footer-content {
+        /* Stacks the text vertically instead of side-by-side */
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        font-size: 0.8rem;
+    }
+}
+
+/* Fix for very small/narrow devices (like iPhone SE) */
+@media (max-width: 380px) {
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+}

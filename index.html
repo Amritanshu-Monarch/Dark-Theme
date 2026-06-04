@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Theme</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="title-bar">
+        <a href="#" class="logo">
+            <img src="favicon.svg" alt="Aerospace Logo">
+        </a>
+
+        <div class="nav-right">
+            <a href="#about">About</a>
+        </div>
+    </header>
+
+    <main class="hero-section">
+        <h1>The Future Is <span class="mercury-text">Now</span></h1>
+
+        <div class="scroll-indicator">
+            <div class="line"></div>
+            <span>scroll</span>
+        </div>
+    </main>
+
+    <section id="about" class="about-section">
+        <p>Welcome to this sample dark themed landing page. Hope you like it !</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <span id="dynamic-footer-text"></span>
+            <span>all rights reserved</span>
+        </div>
+    </footer>
+
+    <canvas id="glCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
